@@ -1,0 +1,347 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --accent-text: #1D4ED8;
+}
+
+:root[data-accent="emerald"] {
+  --accent: #15803D;
+  --accent-hover: #166534;
+  --accent-soft: #ECFDF5;
+  --accent-border: #A7F3D0;
+  --accent-text: #15803D;
+}
+
+:root[data-accent="indigo"] {
+  --accent: #4338CA;
+  --accent-hover: #3730A3;
+  --accent-soft: #EEF2FF;
+  --accent-border: #C7D2FE;
+  --accent-text: #4338CA;
+}
+
+:root[data-accent="plum"] {
+  --accent: #7E22CE;
+  --accent-hover: #6B21A8;
+  --accent-soft: #FAF5FF;
+  --accent-border: #E9D5FF;
+  --accent-text: #7E22CE;
+}
+
+:root[data-accent="terracotta"] {
+  --accent: #C2410C;
+  --accent-hover: #9A3412;
+  --accent-soft: #FFF7ED;
+  --accent-border: #FED7AA;
+  --accent-text: #C2410C;
+}
+
+:root[data-accent="slate"] {
+  --accent: #334155;
+  --accent-hover: #1E293B;
+  --accent-soft: #F1F5F9;
+  --accent-border: #CBD5E1;
+  --accent-text: #334155;
+}
+
+.dark {
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(96, 165, 250, 0.35);
+  --accent-text: #93C5FD;
+}
+
+.dark[data-accent="emerald"] {
+  --accent-soft: rgba(34, 197, 94, 0.16);
+  --accent-border: rgba(74, 222, 128, 0.32);
+  --accent-text: #86EFAC;
+}
+
+.dark[data-accent="indigo"] {
+  --accent-soft: rgba(99, 102, 241, 0.18);
+  --accent-border: rgba(129, 140, 248, 0.35);
+  --accent-text: #A5B4FC;
+}
+
+.dark[data-accent="plum"] {
+  --accent-soft: rgba(168, 85, 247, 0.18);
+  --accent-border: rgba(192, 132, 252, 0.35);
+  --accent-text: #D8B4FE;
+}
+
+.dark[data-accent="terracotta"] {
+  --accent-soft: rgba(234, 88, 12, 0.18);
+  --accent-border: rgba(251, 146, 60, 0.35);
+  --accent-text: #FDBA74;
+}
+
+.dark[data-accent="slate"] {
+  --accent-soft: rgba(148, 163, 184, 0.16);
+  --accent-border: rgba(148, 163, 184, 0.35);
+  --accent-text: #CBD5E1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes avatarBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes avatarActivePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes avatarHaloRipple {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+.animate-avatar-breathe {
+  animation: avatarBreathe 3.2s ease-in-out infinite;
+}
+
+.animate-avatar-active {
+  animation: avatarActivePulse 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-avatar-halo {
+  animation: avatarHaloRipple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes avatarSpeakBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.55),
+      0 6px 18px rgba(15, 23, 42, 0.22);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.72),
+      0 0 22px rgba(56, 189, 248, 0.42),
+      0 10px 24px rgba(15, 23, 42, 0.26);
+  }
+}
+
+.animate-avatar-speak {
+  animation: avatarSpeakBreathe 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-enter,
+  .animate-avatar-breathe,
+  .animate-avatar-active,
+  .animate-avatar-halo,
+  .animate-avatar-speak {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Liquid Glass Mode — tuned for visible, realistic refraction on iPhone Safari */
+:root {
+  --glass-alpha: 0.16;
+  --glass-alpha-dark: 0.38;
+  --glass-blur: 22px;
+  --glass-saturate: 180%;
+  --glass-specular: 0.5;
+  --glass-specular-dark: 0.26;
+  --glass-border-light: rgba(255, 255, 255, 0.42);
+  --glass-border-top-light: rgba(255, 255, 255, 0.68);
+  --glass-border-dark: rgba(255, 255, 255, 0.22);
+  --glass-border-top-dark: rgba(255, 255, 255, 0.38);
+}
+
+:root[data-display-quality="eco"] {
+  --glass-saturate: 135%;
+  --glass-specular: 0.35;
+  --glass-specular-dark: 0.16;
+}
+
+:root[data-display-quality="high"] {
+  --glass-saturate: 180%;
+  --glass-specular: 0.55;
+  --glass-specular-dark: 0.3;
+}
+
+.adrien-canvas {
+  background-color: #EEF2F8;
+  position: relative;
+  isolation: isolate;
+}
+
+.dark .adrien-canvas {
+  background-color: #070B14;
+}
+
+/* Soft ambient halo layer behind glass surfaces so Safari blur is unmistakably visible */
+.adrien-ambient-halos {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+:root[data-liquid-glass="on"] .adrien-canvas {
+  background:
+    radial-gradient(64% 48% at 10% 8%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 68%),
+    radial-gradient(56% 48% at 90% 16%, rgba(56, 189, 248, 0.28), transparent 70%),
+    radial-gradient(58% 52% at 24% 86%, rgba(167, 139, 250, 0.22), transparent 72%),
+    radial-gradient(52% 46% at 86% 84%, rgba(251, 191, 36, 0.16), transparent 72%),
+    linear-gradient(155deg, #EDF3FF 0%, #F4F7FB 46%, #EBF4F8 100%);
+}
+
+:root.dark[data-liquid-glass="on"] .adrien-canvas {
+  background:
+    radial-gradient(60% 46% at 12% 10%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
+    radial-gradient(54% 46% at 88% 18%, rgba(14, 165, 233, 0.24), transparent 72%),
+    radial-gradient(56% 48% at 26% 88%, rgba(99, 102, 241, 0.22), transparent 72%),
+    radial-gradient(50% 44% at 84% 82%, rgba(20, 184, 166, 0.14), transparent 72%),
+    linear-gradient(160deg, #070C17 0%, #0B1120 50%, #0A1322 100%);
+}
+
+:root[data-liquid-glass="on"][data-display-quality="eco"] .adrien-canvas {
+  background-image:
+    radial-gradient(70% 50% at 18% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 75%);
+}
+
+:root[data-liquid-glass="on"] .glass-card,
+:root[data-liquid-glass="on"] .glass-input-bar {
+  background-color: rgba(255, 255, 255, var(--glass-alpha));
+  border: 1px solid var(--glass-border-light);
+  border-top-color: var(--glass-border-top-light);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, var(--glass-specular)),
+    0 12px 32px -12px rgba(15, 23, 42, 0.18);
+}
+
+:root.dark[data-liquid-glass="on"] .glass-card,
+:root.dark[data-liquid-glass="on"] .glass-input-bar {
+  background-color: rgba(15, 23, 42, var(--glass-alpha-dark));
+  border: 1px solid var(--glass-border-dark);
+  border-top-color: var(--glass-border-top-dark);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, var(--glass-specular-dark)),
+    0 14px 36px -12px rgba(0, 0, 0, 0.58);
+}
+
+:root[data-liquid-glass="on"] .glass-bubble {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  border-top-color: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.52),
+    0 10px 26px -6px rgba(15, 23, 42, 0.28);
+}
+
+:root[data-liquid-glass="on"] .glass-header {
+  background-color: rgba(255, 255, 255, calc(var(--glass-alpha) + 0.08));
+  border-bottom: 1px solid var(--glass-border-light);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, var(--glass-specular)),
+    0 6px 20px -12px rgba(15, 23, 42, 0.14);
+}
+
+:root.dark[data-liquid-glass="on"] .glass-header {
+  background-color: rgba(15, 23, 42, calc(var(--glass-alpha-dark) + 0.06));
+  border-bottom: 1px solid var(--glass-border-dark);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, var(--glass-specular-dark)),
+    0 8px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-liquid-glass="on"][data-display-quality="eco"] .glass-card,
+:root[data-liquid-glass="on"][data-display-quality="eco"] .glass-input-bar {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, var(--glass-specular)),
+    0 6px 16px -10px rgba(15, 23, 42, 0.14);
+}
+
+/* Clean fallback when backdrop-filter is unavailable on older WebViews */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-liquid-glass="on"] .glass-card,
+  :root[data-liquid-glass="on"] .glass-input-bar,
+  :root[data-liquid-glass="on"] .glass-header {
+    background-color: rgba(255, 255, 255, 0.94);
+    border-color: #DCE2EC;
+  }
+
+  :root.dark[data-liquid-glass="on"] .glass-card,
+  :root.dark[data-liquid-glass="on"] .glass-input-bar,
+  :root.dark[data-liquid-glass="on"] .glass-header {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: #2A3142;
+  }
+}

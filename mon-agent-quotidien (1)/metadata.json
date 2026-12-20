@@ -1,0 +1,6 @@
+{
+  "name": "Mon Agent Quotidien",
+  "description": "Assistant personnel simple et rapide en français pour préparer des messages, passer des appels, créer des rappels et ouvrir vos applications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
