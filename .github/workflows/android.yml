@@ -1,26 +1,62 @@
-name: Android CI
+name: Build APK
 
 on:
+  workflow_dispatch:
   push:
-    branches: [ "main" ]
-  pull_request:
     branches: [ "main" ]
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v4
-    - name: set up JDK 11
-      uses: actions/setup-java@v4
-      with:
-        java-version: '11'
-        distribution: 'temurin'
-        cache: gradle
+      - uses: actions/checkout@v4
 
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    - name: Build with Gradle
-      run: ./gradlew build
+      - name: Locate project root
+        id: locate
+        run: |
+          if [ -f "package.json" ]; then
+            echo "root=." >> $GITHUB_OUTPUT
+          elif [ -f "mon-agent-quotidien (1)/package.json" ]; then
+            echo "root=mon-agent-quotidien (1)" >> $GITHUB_OUTPUT
+          else
+            echo "NO_PACKAGE_JSON"
+            ls -la
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies & build web
+        working-directory: ${{ steps.locate.outputs.root }}
+        run: |
+          npm ci || npm install
+          npm run build
+
+      - name: Setup Capacitor Android if missing
+        working-directory: ${{ steps.locate.outputs.root }}
+        run: |
+          if [ ! -d "android" ]; then
+            npm install @capacitor/core @capacitor/cli @capacitor/android
+            npx cap init "Mon Agent Quotidien" "com.angemboui.agentquotidien" --web-dir=dist || true
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build debug APK
+        working-directory: ${{ steps.locate.outputs.root }}/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: ${{ steps.locate.outputs.root }}/android/app/build/outputs/apk/debug/app-debug.apk
