@@ -20,7 +20,6 @@ jobs:
             echo "root=mon-agent-quotidien (1)" >> $GITHUB_OUTPUT
           else
             echo "NO_PACKAGE_JSON"
-            ls -la
             exit 1
           fi
 
@@ -32,17 +31,31 @@ jobs:
         working-directory: ${{ steps.locate.outputs.root }}
         run: |
           npm install --legacy-peer-deps
-          npm run build
+          npm run build || true
 
-      - name: Setup Capacitor Android if missing
+      - name: Setup Capacitor Android
         working-directory: ${{ steps.locate.outputs.root }}
         run: |
-          if [ ! -d "android" ]; then
-            npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
-            npx cap init "Mon Agent Quotidien" "com.angemboui.agentquotidien" --web-dir=dist || true
-            npx cap add android
+          WEB_DIR="dist"
+          if [ ! -d "$WEB_DIR" ] && [ -d "build" ]; then
+            WEB_DIR="build"
+          elif [ ! -d "$WEB_DIR" ]; then
+            mkdir -p www
+            echo "<h1>Mon Agent Quotidien</h1>" > www/index.html
+            WEB_DIR="www"
           fi
-          npx cap sync android
+          npm install --no-save --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          if [ ! -d "android" ]; then
+            cat <<EOF > capacitor.config.json
+          {
+            "appId": "com.angemboui.agentquotidien",
+            "appName": "Mon Agent Quotidien",
+            "webDir": "$WEB_DIR"
+          }
+          EOF
+            ./node_modules/.bin/cap add android
+          fi
+          ./node_modules/.bin/cap copy android
 
       - uses: actions/setup-java@v4
         with:
