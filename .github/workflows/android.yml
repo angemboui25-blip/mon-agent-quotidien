@@ -44,18 +44,30 @@ jobs:
             echo "<h1>Mon Agent Quotidien</h1>" > www/index.html
             WEB_DIR="www"
           fi
-          npm install --no-save --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          if [ ! -d "android" ]; then
-            cat <<EOF > capacitor.config.json
+          mkdir -p /tmp/cap-backup
+          for f in capacitor.config.ts capacitor.config.mts capacitor.config.cts; do
+            if [ -f "$f" ]; then
+              mv "$f" "/tmp/cap-backup/$f"
+            fi
+          done
+          cat <<EOF > capacitor.config.json
           {
             "appId": "com.angemboui.agentquotidien",
             "appName": "Mon Agent Quotidien",
             "webDir": "$WEB_DIR"
           }
           EOF
+          npm install --no-save --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          if [ ! -d "android" ]; then
             ./node_modules/.bin/cap add android
           fi
           ./node_modules/.bin/cap copy android
+          rm -f capacitor.config.json
+          for f in /tmp/cap-backup/*; do
+            if [ -f "$f" ]; then
+              mv "$f" "./$(basename "$f")"
+            fi
+          done
 
       - uses: actions/setup-java@v4
         with:
