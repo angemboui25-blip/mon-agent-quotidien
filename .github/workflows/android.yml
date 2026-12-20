@@ -31,14 +31,14 @@ jobs:
       - name: Install dependencies & build web
         working-directory: ${{ steps.locate.outputs.root }}
         run: |
-          npm ci || npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Setup Capacitor Android if missing
         working-directory: ${{ steps.locate.outputs.root }}
         run: |
           if [ ! -d "android" ]; then
-            npm install @capacitor/core @capacitor/cli @capacitor/android
+            npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
             npx cap init "Mon Agent Quotidien" "com.angemboui.agentquotidien" --web-dir=dist || true
             npx cap add android
           fi
